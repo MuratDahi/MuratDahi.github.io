@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Murat Dahi</title>
+<meta property="og:title" content="Murat Dahi">
+<meta property="og:description" content="Yapay zekâ, bilgisayarlı görü ve robotik projeleri.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muratdahi.github.io/">
+<meta name="description" content="Murat Dahi, Bartın Üniversitesi Bilgisayar Mühendisliği öğrencisi. Yapay zekâ, bilgisayarlı görü ve robotik projeleri.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<script>try{if(localStorage.getItem("mod")==="koyu")document.documentElement.dataset.mod="koyu"}catch{}</script>
+</head><body>
+<canvas id="flow" aria-hidden="true"></canvas>
+<header><a id="head" href="#giris" aria-label="Murat Dahi, ana sayfa"><svg viewBox="0 0 128 80" aria-hidden="true"><path d="M18 6h17l7 30L63 6h18L66 74H51l9-41-20 27h-9l-7-27-9 41H1zM86 6h20q21 0 17 24l-3 16q-5 28-31 28H71l3-14h16q12 0 15-14l3-15q2-11-8-11h-2l-7 33H77z"/></svg><b>Murat Dahi</b></a>
+<div class="tools"><button id="pause" aria-label="Hareketi durdur" title="Hareketi durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button></div></header>
+<main id="main">
+<section id="home">
+<p class="hey">Merhaba, ben</p>
+<h1>Murat Dahi</h1>
+<p class="teach"><span class="sr">Makinelere anlamayı, görmeyi, duymayı ve yol bulmayı öğretiyorum.</span><span aria-hidden="true">Makinelere <b id="word"></b><i class="caret"></i> <span class="end">öğretiyorum</span></span></p>
+<a id="proof" href="#projeler"></a>
+<button id="shape" aria-label="Sonraki örneği göster"><canvas id="orb"></canvas></button>
+</section>
+<section id="answer" hidden><h2 id="say" tabindex="-1"></h2><p id="lead"></p><div id="body"></div></section>
+</main>
+<div id="dock"><nav id="nav" aria-label="Bölümler"></nav></div>
+<script src="icerik.js"></script><script src="site.js"></script><script src="yazi.js"></script><script src="orta.js"></script><script src="arkaplan.js"></script>
+</body></html>
