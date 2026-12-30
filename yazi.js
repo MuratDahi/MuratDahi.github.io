@@ -2,7 +2,7 @@
 {
 const L=window.ICERIK?.ogretiyorum||[],w=document.getElementById('word'),p=document.getElementById('proof'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let i=0,n=0,del=false,on=true,timer=0;
-const proof=()=>{p.textContent=L[i][1];p.classList.add('in')};
+const proof=()=>{p.querySelector('b').textContent=L[i][1];p.classList.add('in')};
 const shape=()=>dispatchEvent(new CustomEvent('sekil',{detail:L[i][2]}));
 const step=()=>{timer=0;if(!on||document.hidden||document.body.classList.contains('talk'))return;const t=L[i][0];let wait=85;
  if(!del){n++;if(n===1)shape();if(n>=t.length){n=t.length;del=true;proof();wait=3600}}

@@ -25,8 +25,12 @@ window.ICERIK = {
     ["yol bulmayı", "Rota Optimizasyonu", "rota"]
   ],
 
-  hakkimda: "Bartın Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Akademik çalışmalarımı uygulamalı projelerle destekliyor; makine öğrenmesi, bilgisayarlı görü, robotik ve gömülü sistemler üzerinde çalışıyorum. Kariyerimi yapay zekâ alanında kurmak istiyorum.",
-  bilgiler: [["4. sınıf", "Bilgisayar Mühendisliği"], ["3.40", "Genel not ortalaması"], ["Yapay zekâ", "Hedeflediğim alan"]],
+  // Paragrafların arasında boş satır bırak.
+  hakkimda: `Bartın Üniversitesi’nde Bilgisayar Mühendisliği okuyorum. 4. sınıftayım, ortalamam 3.40.
+
+Derslerde öğrendiklerimi projelerle destekliyorum. Makine öğrenmesi, bilgisayarlı görü, robotik ve gömülü sistemler üzerinde çalışıyorum.
+
+Kariyerimi yapay zekâ alanında kurmak istiyorum.`,
 
   yetenekler: [
     ["Programlama", ["Python", "Java", "C/C++", "C#"]],
@@ -83,18 +87,18 @@ window.ICERIK = {
   yazilar: [
   ],
 
-  hayatim: [
-    { donem: "Ailem", anlat: "Çankırı’nın merkez ilçesinde, işçi ve çiftçi bir ailenin çocuğuyum." },
-    { donem: "İlk kazancım", anlat: "Babamla birlikte çiçekli taç ve ışıklı balon yapıp konserlerde sattık. Üniversitedeki harçlığımı böyle çıkardım." },
-    { donem: "Bilgisayara merakım", anlat: "Değerli hocalarım İsmail Emre Erdoğan ve Ali Polat, matematiksel zekâmın yüksek olduğunu bana söylerdi. Onların bu sözleri ve algoritmalara duyduğum merak beni bilgisayara yöneltti." },
-    { donem: "Üniversite", anlat: "Bartın Üniversitesi’ndeki ilk yılımda algoritmalarla karşılaştım. Problemlere çözüm ararken çok keyif aldım ve bölümümü daha da sevdim. Değerli hocam Doç. Dr. Hakan Öcal’ın derslerindeki matematiksel derinlik beni çok etkiledi. Kariyerimi yapay zekâ alanında kurmak istiyorum ve bunun için çalışıyorum." }
-  ],
+  // Paragrafların arasında boş satır bırak.
+  hayatim: `Çankırı’nın merkez ilçesinde, işçi ve çiftçi bir ailenin çocuğuyum. Babamla çiçekli taç ve ışıklı balon yapıp konserlerde sattık, üniversitedeki harçlığımı da böyle çıkardım.
+
+Bilgisayara merak sarmam, değerli hocalarım İsmail Emre Erdoğan ve Ali Polat’ın bana matematiksel zekâmın yüksek olduğunu söylemesinden ve algoritmalara olan merakımdan geliyor. Üniversitenin ilk yılında algoritmalarla karşılaşınca çözüm aramaktan çok zevk aldım, bu da bölümü bana daha çok sevdirdi.
+
+Değerli hocam Doç. Dr. Hakan Öcal’ın derslerindeki matematiksel derinlik de beni çok etkiledi. Kariyerimi yapay zekâ alanında kurmak istiyorum ve bunun için çalışıyorum.`,
 
   // link boşsa sitede "Eklenecek" yazar. CV’ni yenilemek için murat-dahi-cv.pdf dosyasını aynı adla değiştir.
   iletisim: [
     { ad: "GitHub", yazi: "MuratDahi", link: "https://github.com/MuratDahi" },
     { ad: "E-posta", yazi: "muratdahi65@gmail.com", link: "mailto:muratdahi65@gmail.com" },
     { ad: "LinkedIn", yazi: "muratdahi", link: "https://www.linkedin.com/in/muratdahi/" },
-    { ad: "CV", yazi: "CV’mi indir (PDF)", link: "murat-dahi-cv.pdf" }
+    { ad: "CV", yazi: "PDF olarak indir", link: "murat-dahi-cv.pdf" }
   ]
 };
