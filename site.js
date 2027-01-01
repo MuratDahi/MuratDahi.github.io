@@ -1,5 +1,5 @@
 {
-const D=window.ICERIK,$=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=x=>/^(https?:|mailto:|data:application\/pdf;|[\w-]+\.pdf$)/.test(x)?esc(x):'#';
+const D=window.ICERIK&&{projeler:[],arastirmalar:[],yazilar:[],...window.ICERIK,...window.KAYITLAR},$=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=x=>/^(https?:|mailto:|data:application\/pdf;|[\w-]+\.pdf$)/.test(x)?esc(x):'#';
 const root=document.documentElement,keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 // Dil: T sitenin sabit yazıları, t() içeriğin _en alanını seçer, o yoksa Türkçesini kullanır
 const en=()=>root.lang==='en',t=(o,k)=>en()&&o[k+'_en']||o[k];
