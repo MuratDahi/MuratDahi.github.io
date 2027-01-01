@@ -10,22 +10,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
-<script>try{if(localStorage.getItem("mod")==="koyu")document.documentElement.dataset.mod="koyu"}catch{}</script>
+<script>try{if(localStorage.getItem("mod")==="koyu")document.documentElement.dataset.mod="koyu";if(localStorage.getItem("dil")==="en")document.documentElement.lang="en"}catch{}</script>
 </head><body>
 <canvas id="flow" aria-hidden="true"></canvas>
 <header><a id="head" href="#giris" aria-label="Murat Dahi, ana sayfa"><svg viewBox="0.0 -85.3 133.3 105.5" aria-hidden="true"><path class="d2" d="M77.5 -17.9L91.0 -14.1L101.2 -21.0L87.7 -24.8Z"/><path class="d3" d="M77.5 -52.4L77.5 -17.9L87.7 -24.8L87.7 -59.3Z"/><path class="d2" d="M91.0 -14.1L103.1 -21.9L113.3 -28.8L101.2 -21.0Z"/><path class="d2" d="M57.5 -78.3L98.8 -66.6L109.1 -73.5L67.7 -85.3Z"/><path class="d3" d="M123.1 -37.2L123.1 -7.2L133.3 -14.1L133.3 -44.1Z"/><path class="d2" d="M98.8 -66.6L123.1 -37.2L133.3 -44.1L109.1 -73.5Z"/><path class="d1" d="M57.5 -3.3L57.5 -78.3L98.8 -66.6L123.1 -37.2L123.1 -7.2L98.8 8.4ZM77.5 -17.9L91.0 -14.1L103.1 -21.9L103.1 -33.9L91.0 -48.6L77.5 -52.4Z"/><path class="l3" d="M19.9 -33.3L19.9 5.7L33.9 -3.8L33.9 -42.8Z"/><path class="l3" d="M51.3 -24.4L35.6 -1.9L49.6 -11.3L65.2 -33.9Z"/><path class="l2" d="M0.0 -75.0L21.4 -68.9L35.3 -78.4L13.9 -84.5Z"/><path class="l2" d="M21.4 -68.9L35.6 -37.9L49.6 -47.3L35.3 -78.4Z"/><path class="l3" d="M71.2 -54.8L71.2 20.2L85.2 10.8L85.2 -64.2Z"/><path class="l2" d="M49.9 -60.8L71.2 -54.8L85.2 -64.2L63.8 -70.3Z"/><path class="l1" d="M0.0 0.0L0.0 -75.0L21.4 -68.9L35.6 -37.9L49.9 -60.8L71.2 -54.8L71.2 20.2L51.3 14.6L51.3 -24.4L35.6 -1.9L19.9 -33.3L19.9 5.7Z"/></svg><b>Murat Dahi</b></a>
 <div id="dock"><nav id="nav" aria-label="Bölümler"></nav></div>
-<div class="tools"><button id="pause" aria-label="Hareketi durdur" title="Hareketi durdur"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button></div></header>
+<div class="tools"><button id="pause" aria-label="Hareketi durdur" title="Hareketi durdur"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="lang"></button><button id="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button></div></header>
 <main id="main">
 <section id="home">
 <p class="hey">Merhaba, ben</p>
 <h1>Murat Dahi</h1>
-<p class="teach"><span class="sr">Makinelere anlamayı, görmeyi, duymayı ve yol bulmayı öğretiyorum.</span><span aria-hidden="true">Makinelere <b id="word"></b><i class="caret"></i> <span class="end">öğretiyorum</span></span></p>
+<p class="teach"><span class="sr">Makinelere anlamayı, görmeyi, duymayı ve yol bulmayı öğretiyorum.</span><span aria-hidden="true"><span class="pre">Makinelere</span> <b id="word"></b><i class="caret"></i> <span class="end">öğretiyorum</span></span></p>
 <a id="proof" href="#projeler"><small>Projem</small><b></b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
 <button id="shape" aria-label="Sonraki örneği göster"><canvas id="orb"></canvas></button>
 </section>
 <section id="answer" hidden><h2 id="say" tabindex="-1"></h2><p id="lead"></p><div id="body"></div></section>
 <div id="side" aria-hidden="true" hidden></div>
 </main>
-<script src="icerik.js"></script><script src="site.js"></script><script src="yazi.js"></script><script src="orta.js"></script><script src="arkaplan.js"></script>
+<script src="icerik.js"></script><script src="site.js"></script><script src="yazi.js"></script><script src="orta.js"></script><script src="arkaplan.js"></script><script src="sayac.js"></script>
 </body></html>

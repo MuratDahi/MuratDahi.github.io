@@ -46,5 +46,6 @@ addEventListener('hareket',e=>{on=e.detail;then=performance.now();go()});
 cv.addEventListener('webglcontextlost',()=>{on=false;document.body.classList.add('still')});
 }
 let moving=true;if(calm)btn.hidden=true;
-btn.onclick=()=>{moving=!moving;btn.title=btn.ariaLabel=moving?'Hareketi durdur':'Hareketi başlat';btn.querySelector('path').setAttribute('d',moving?'M8 5v14M16 5v14':'M7 4l13 8-13 8z');dispatchEvent(new CustomEvent('hareket',{detail:moving}))};
+const name=()=>{const e=document.documentElement.lang==='en';btn.title=btn.ariaLabel=moving?(e?'Pause motion':'Hareketi durdur'):(e?'Resume motion':'Hareketi başlat')};name();addEventListener('dil',name);
+btn.onclick=()=>{moving=!moving;name();btn.querySelector('path').setAttribute('d',moving?'M8 5v14M16 5v14':'M7 4l13 8-13 8z');dispatchEvent(new CustomEvent('hareket',{detail:moving}))};
 }
