@@ -29,17 +29,18 @@ const github=async(token,body)=>{let r;try{r=await fetch(`https://api.github.com
 const load=async(token=keys?.github)=>{if(demo){data??=parse(demo.kayitlar);return}const f=await github(token);data=parse(new TextDecoder().decode(un(f.content.replace(/\s/g,''))));sha=f.sha};
 const write=async(next,message)=>{if(!demo){const r=await github(keys.github,{message,branch:'main',sha,content:b64(new TextEncoder().encode(HEAD+JSON.stringify(next,null,2)+';\n'))});sha=r.content.sha}data=next};
 const goat=async(path,token=keys?.goat)=>{if(demo)return demo.goat(path);let r;try{r=await fetch(GOAT+'/api/v0/'+path,{cache:'no-store',headers:{Authorization:'Bearer '+token}})}catch{throw new Hata('GoatCounter’a ulaşılamadı. Reklam engelleyicin açıksa bu sayfa için kapat.')}
- if(r.ok)return r.json();throw new Hata({401:'GoatCounter anahtarı geçersiz. “Anahtarları değiştir” ile yenisini gir.',403:'GoatCounter anahtarında “Read statistics” izni yok.',429:'Çok hızlı istek gitti. Birkaç saniye sonra tekrar dene.'}[r.status]||`GoatCounter bir hata verdi (${r.status}).`,r.status)};
+ if(r.ok)return r.json();throw new Hata({401:'GoatCounter anahtarı geçersiz. Kodu eksiksiz kopyaladığından emin ol.',403:'GoatCounter anahtarında “Read statistics” izni yok.',429:'Çok hızlı istek gitti. Birkaç saniye sonra tekrar dene.'}[r.status]||`GoatCounter bir hata verdi (${r.status}).`,r.status)};
 
 /* ---- Giriş ve kurulum ---- */
 const field=(name,text,o={},hint)=>{const i=el(o.rows?'textarea':'input',{id:'f-'+name,name,class:o.long?'long':null,type:o.rows?null:o.type||'text',value:o.value??'',autocomplete:o.auto||'off',placeholder:o.ph,spellcheck:o.type==='password'||o.code?'false':null});return[el('label',{for:'f-'+name},text,hint&&el('small',{},hint)),i]};
 const form=(kids,submit)=>{const err=el('p',{class:'bad end',role:'alert',hidden:true});const f=el('form',{novalidate:true,on:{submit:async e=>{e.preventDefault();const b=f.querySelector('.main');if(b.disabled)return;b.disabled=true;err.hidden=true;try{await submit(Object.fromEntries([...f.elements].filter(x=>x.name).map(x=>[x.name,x.value])))}catch(x){err.textContent=x.message||'Bir şeyler ters gitti.';err.hidden=false;err.scrollIntoView({block:'nearest'})}b.disabled=false}}},...kids,err);return f};
 const send=text=>el('button',{class:'btn main'},text);
 const TOKEN='https://github.com/settings/personal-access-tokens/new?name=Site+yonetimi&description=muratdahi.github.io+yonetim+sayfasi&target_name=MuratDahi&expires_in=366&contents=write';
+const goatSteps=()=>el('ol',{class:'steps'},el('li',{},link(GOAT+'/user/api','Bu sayfayı aç'),'. E-postanı doğrulamanı isterse önce onu yap.'),el('li',{},'İsim yaz, yalnızca “Read statistics” kutusunu ve siteni işaretle.'),el('li',{},'“Add new” düğmesine bas, sonra listede “show” yazısına tıklayıp kodu kopyala.'));
 const setup=()=>{const again=!!ls.get(KEY);page(el('div',{class:'narrow'},el('h1',{},again?'Anahtarları değiştir':'İlk kurulum'),el('p',{class:'soft'},'Bunu her cihazda bir kez yaparsın. Sonra yalnızca şifrenle girersin.'),
  form([
  el('div',{class:'part'},el('h2',{},'1. GitHub anahtarı'),el('p',{},'Siteye proje ve yazı ekleyebilmek için.'),el('ol',{class:'steps'},el('li',{},link(TOKEN,'Bu sayfayı aç'),', GitHub anahtar formu dolu gelir.'),el('li',{},'“Repository access” altında “Only select repositories” seç, listeden MuratDahi.github.io’yu işaretle.'),el('li',{},'En alttaki “Generate token” düğmesine bas.'),el('li',{},'Çıkan uzun kodu kopyala, buraya yapıştır.')),...field('github','GitHub anahtarı',{type:'password',code:true,ph:'github_pat_…'})),
- el('div',{class:'part'},el('h2',{},'2. GoatCounter anahtarı'),el('p',{},'Ziyaretçi analizini burada görmek için. İstersen boş bırak, sonra eklersin.'),el('ol',{class:'steps'},el('li',{},link(GOAT+'/user/api','Bu sayfayı aç'),'. E-postanı doğrulamanı isterse önce onu yap.'),el('li',{},'İsim yaz, yalnızca “Read statistics” kutusunu ve siteni işaretle.'),el('li',{},'“Add new” düğmesine bas, sonra listede “show” yazısına tıklayıp kodu kopyala.')),...field('goat','GoatCounter anahtarı',{type:'password',code:true})),
+ el('div',{class:'part'},el('h2',{},'2. GoatCounter anahtarı'),el('p',{},'Ziyaretçi analizini burada görmek için. İstersen boş bırak, sonra eklersin.'),goatSteps(),...field('goat','GoatCounter anahtarı',{type:'password',code:true})),
  el('div',{class:'part'},el('h2',{},'3. Şifre belirle'),...field('pass','Yeni şifre',{type:'password',auto:'new-password'},`En az ${MIN} karakter. Başka yerde kullanmadığın bir şifre olsun.`),...field('pass2','Yeni şifre, tekrar',{type:'password',auto:'new-password'})),
  el('div',{class:'row end'},send('Kaydet ve gir'),again&&btn('Vazgeç',()=>keys?home():login()))],async v=>{
   const k={github:v.github.trim(),goat:v.goat.trim()};
@@ -50,6 +51,15 @@ const setup=()=>{const again=!!ls.get(KEY);page(el('div',{class:'narrow'},el('h1
   await load(k.github);if(k.goat)await goat('stats/total',k.goat);
   if(!ls.set(KEY,await lock(v.pass,k)))throw new Hata('Tarayıcı kaydetmeye izin vermiyor. Gizli sekmedeysen normal sekmede aç.');
   keys=k;home()})))};
+// Yalnız GoatCounter anahtarını ekler ya da yeniler. GitHub anahtarı ve şifre aynı kalır.
+const addGoat=()=>{page(el('div',{class:'narrow'},el('h1',{},'GoatCounter anahtarı'),el('p',{class:'soft'},'Ziyaretçi analizini burada görmek için. GitHub anahtarın ve şifren değişmez.'),
+ form([goatSteps(),...field('goat','GoatCounter anahtarı',{type:'password',code:true}),...field('pass','Yönetim sayfası şifren',{type:'password',auto:'current-password'},'Buraya girerken yazdığın şifre.'),
+ el('div',{class:'row end'},send('Kaydet'),btn('Vazgeç',()=>keys?home():login()))],async v=>{
+  const g=v.goat.trim();if(!g)throw new Hata('GoatCounter anahtarını yapıştır.');
+  let k;try{k=await unlock(v.pass,ls.get(KEY))}catch{throw new Hata('Şifre yanlış.')}
+  await goat('stats/total',g);k.goat=g;
+  if(!ls.set(KEY,await lock(v.pass,k)))throw new Hata('Tarayıcı kaydetmeye izin vermiyor.');
+  keys=k;tab='analiz';home()})))};
 const login=()=>{page(el('div',{class:'narrow'},el('h1',{},'Yönetim'),form([...field('pass','Şifre',{type:'password',auto:'current-password'}),el('div',{class:'row end'},send('Gir')),el('details',{},el('summary',{},'Şifremi unuttum'),el('p',{class:'soft'},'Şifre hiçbir yerde saklanmadığı için geri getirilemez. Anahtarları yeniden girip yeni şifre belirleyebilirsin, sitendeki hiçbir şey silinmez.'),el('div',{class:'row end'},btn('Baştan kur',()=>setup())))],async v=>{
   let k;try{k=await unlock(v.pass,ls.get(KEY))}catch{throw new Hata('Şifre yanlış.')}
   keys=k;try{await load()}catch(e){if(e.status===401){say(e.message);setup();return}keys=null;throw e}home()})));document.getElementById('f-pass').focus()};
@@ -100,7 +110,7 @@ let turn=0;
 const stats=async()=>{const me=++turn,body=el('div',{},el('p',{class:'soft'},'Yükleniyor…'));
  const mine=el('input',{type:'checkbox',on:{change:()=>mine.checked?ls.set('skipgc','t'):ls.del('skipgc')}});mine.checked=ls.get('skipgc')==='t';
  frame(el('div',{class:'top'},el('h2',{},'Ziyaretçiler'),el('div',{class:'row',role:'group','aria-label':'Dönem'},[7,30,90].map(d=>el('button',{type:'button',class:'btn small'+(d===days?' main':''),'aria-pressed':String(d===days),on:{click:()=>{days=d;stats()}}},`${d} gün`)))),body,el('div',{class:'part'},el('label',{class:'check'},mine,'Bu tarayıcıdaki ziyaretlerimi sayma')));
- if(!demo&&!keys.goat){body.replaceChildren(el('div',{class:'empty'},el('p',{},'Ziyaretçileri burada görmek için GoatCounter anahtarını eklemen gerekiyor.'),el('div',{class:'row end'},btn('Anahtar ekle',()=>setup(),'main'))));return}
+ if(!demo&&!keys.goat){body.replaceChildren(el('div',{class:'empty'},el('p',{},'Ziyaretçileri burada görmek için GoatCounter anahtarını eklemen gerekiyor.'),el('div',{class:'row end'},btn('Anahtar ekle',()=>addGoat(),'main'))));return}
  try{const z=d=>{const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`},now=new Date(),from=new Date(now.getFullYear(),now.getMonth(),now.getDate()-days+1),to=new Date(now);to.setMinutes(59,59,0);
   const q=`?start=${encodeURIComponent(from.toISOString().replace('.000',''))}&end=${encodeURIComponent(to.toISOString().replace('.000',''))}`,R=[];
   for(const p of['stats/total'+q,'stats/hits'+q+'&limit=20','stats/toprefs'+q+'&limit=10','stats/locations'+q+'&limit=10','stats/sizes'+q]){R.push(await goat(p));if(me!==turn||tab!=='analiz')return;if(!demo)await wait(270)}
@@ -111,7 +121,7 @@ const stats=async()=>{const me=++turn,body=el('div',{},el('p',{class:'soft'},'Y�
    el('div',{class:'cols'},table('Bölümler','Bölüm',(H.hits||[]).filter(h=>h.count>0).map(h=>[AD[h.path]||h.path,h.count])),table('Nereden geldiler','Kaynak',rows(Re,n=>!n||n==='(unknown)'?'Doğrudan ya da bilinmiyor':n)),table('Ülkeler','Ülke',rows(Lo)),table('Ekranlar','Ekran',(Si.stats||[]).filter(s=>s.count>0).map(s=>[EKRAN[s.id]||s.name||'Bilinmiyor',s.count]))),
    el('details',{},el('summary',{},'Günlük sayılar'),table('Günlere göre','Gün',[...S].reverse().map(s=>[gun(s.day),s.daily]))),
    !demo&&el('p',{class:'part'},link(GOAT,'Ayrıntılar için GoatCounter panelini aç')))}
- catch(e){if(me===turn)body.replaceChildren(el('p',{class:'bad'},e.message),el('div',{class:'row end'},btn('Tekrar dene',()=>stats())))}};
+ catch(e){if(me===turn)body.replaceChildren(el('p',{class:'bad'},e.message),el('div',{class:'row end'},btn('Tekrar dene',()=>stats()),[401,403].includes(e.status)&&btn('Anahtarı yenile',()=>addGoat())))}};
 
 // Sayfa başka bir sitenin içine gömülürse açılmaz
 if(demo)load().then(home);else if(top!==self)page(el('p',{},'Bu sayfa yalnızca kendi adresinde açılır.'));else if(!crypto?.subtle)page(el('p',{},'Bu sayfa yalnızca https adresinde çalışır.'));else ls.get(KEY)?login():setup();
